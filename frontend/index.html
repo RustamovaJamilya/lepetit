@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Petit Café — Уютная кофейня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-logo">☕ Le Petit Café</div>
+  <div class="nav-links">
+    <a href="#menu">Меню</a>
+    <a href="#advisor">Подобрать</a>
+    <a href="#order">Заказать</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-decor">
+    <span class="decor-item d1">☕</span>
+    <span class="decor-item d2">🫘</span>
+    <span class="decor-item d3">🥐</span>
+    <span class="decor-item d4">📖</span>
+    <span class="decor-item d5">🫘</span>
+    <span class="decor-item d6">🌿</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ Алматы · Уютная кофейня ✦</div>
+    <h1 class="hero-title">Le Petit Café</h1>
+    <p class="hero-sub">Место, где каждый глоток — маленькое удовольствие.<br>Настоящий кофе, нежные десерты и тепло домашней атмосферы.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Смотреть меню</a>
+      <a href="#advisor" class="btn-secondary">Подобрать напиток ✨</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Свежий кофе &nbsp;✦&nbsp; Авторские десерты &nbsp;✦&nbsp; Уютная атмосфера &nbsp;✦&nbsp; Натуральный состав &nbsp;✦&nbsp; Доставка по Алматы &nbsp;✦&nbsp; Каждый день с 8:00 &nbsp;✦&nbsp;&nbsp;</span>
+    <span>Свежий кофе &nbsp;✦&nbsp; Авторские десерты &nbsp;✦&nbsp; Уютная атмосфера &nbsp;✦&nbsp; Натуральный состав &nbsp;✦&nbsp; Доставка по Алматы &nbsp;✦&nbsp; Каждый день с 8:00 &nbsp;✦&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-tag">Наше меню</div>
+    <h2 class="section-title">Выбери своё <em>настроение</em></h2>
+
+    <div class="tabs-wrap">
+      <button class="tab active" onclick="switchTab('coffee', this)">☕ Кофе</button>
+      <button class="tab" onclick="switchTab('tea', this)">🍵 Чай</button>
+      <button class="tab" onclick="switchTab('desserts', this)">🥐 Десерты</button>
+    </div>
+
+    <div id="products-grid" class="products-grid">
+      <div class="grid-loading"><div class="spinner"></div><p>Загружаем меню…</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feat-icon">🫘</div>
+        <h3>Свежеобжаренный кофе</h3>
+        <p>Зёрна обжариваем еженедельно для насыщенного аромата</p>
+      </div>
+      <div class="feature">
+        <div class="feat-icon">🌿</div>
+        <h3>Растительное молоко</h3>
+        <p>Овсяное, миндальное и соевое — для каждого гостя</p>
+      </div>
+      <div class="feature">
+        <div class="feat-icon">🥐</div>
+        <h3>Выпечка каждое утро</h3>
+        <p>Круассаны и маффины — свежие, прямо из печи</p>
+      </div>
+      <div class="feature">
+        <div class="feat-icon">📖</div>
+        <h3>Уютная атмосфера</h3>
+        <p>Книжные полки, мягкий свет и камерная обстановка</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section advisor-section" id="advisor">
+  <div class="container">
+    <div class="section-tag">Персональный выбор</div>
+    <h2 class="section-title">Не знаешь, что выбрать? <em>Спроси нас!</em></h2>
+    <p class="section-sub">Ответь на несколько вопросов, и мы подберём идеальный напиток и десерт</p>
+
+    <div class="advisor-card">
+      <div class="advisor-steps" id="advisor-steps">
+
+        <div class="step active" id="step-1">
+          <div class="step-header"><span class="step-num">1</span><h3>Как тебя зовут?</h3></div>
+          <input type="text" id="adv-name" class="adv-input" placeholder="Твоё имя…">
+          <button class="btn-adv" onclick="nextStep(2)">Дальше →</button>
+        </div>
+
+        <div class="step" id="step-2">
+          <div class="step-header"><span class="step-num">2</span><h3>Есть ли аллергии?</h3></div>
+          <div class="adv-chips">
+            <button class="chip" onclick="selectChip(this, 'allergy')">Нет</button>
+            <button class="chip" onclick="selectChip(this, 'allergy')">Кофеин</button>
+            <button class="chip" onclick="selectChip(this, 'allergy')">Молоко / лактоза</button>
+            <button class="chip" onclick="selectChip(this, 'allergy')">Глютен / пшеница</button>
+            <button class="chip" onclick="selectChip(this, 'allergy')">Орехи</button>
+          </div>
+          <button class="btn-adv" onclick="nextStep(3)">Дальше →</button>
+        </div>
+
+        <div class="step" id="step-3">
+          <div class="step-header"><span class="step-num">3</span><h3>Какой вкус предпочитаешь?</h3></div>
+          <div class="adv-chips">
+            <button class="chip" onclick="selectChip(this, 'flavor')">Нежный / сливочный</button>
+            <button class="chip" onclick="selectChip(this, 'flavor')">Крепкий / горький</button>
+            <button class="chip" onclick="selectChip(this, 'flavor')">Лёгкий / воздушный</button>
+            <button class="chip" onclick="selectChip(this, 'flavor')">Шоколадный</button>
+            <button class="chip" onclick="selectChip(this, 'flavor')">Чайный / травяной</button>
+            <button class="chip" onclick="selectChip(this, 'flavor')">Матча / зелёный</button>
+          </div>
+          <button class="btn-adv" onclick="nextStep(4)">Дальше →</button>
+        </div>
+
+        <div class="step" id="step-4">
+          <div class="step-header"><span class="step-num">4</span><h3>По какому поводу?</h3></div>
+          <div class="adv-chips">
+            <button class="chip" onclick="selectChip(this, 'occasion')">Просто так ☕</button>
+            <button class="chip" onclick="selectChip(this, 'occasion')">День рождения 🎂</button>
+            <button class="chip" onclick="selectChip(this, 'occasion')">Свидание 🌸</button>
+            <button class="chip" onclick="selectChip(this, 'occasion')">Учёба / работа 📚</button>
+            <button class="chip" onclick="selectChip(this, 'occasion')">Встреча с друзьями</button>
+          </div>
+          <button class="btn-adv" onclick="nextStep(5)">Дальше →</button>
+        </div>
+
+        <div class="step" id="step-5">
+          <div class="step-header"><span class="step-num">5</span><h3>Какое молоко в кофе?</h3></div>
+          <div class="adv-chips">
+            <button class="chip" onclick="selectChip(this, 'milk')">Коровье (0 ₸)</button>
+            <button class="chip" onclick="selectChip(this, 'milk')">Овсяное (+300 ₸)</button>
+            <button class="chip" onclick="selectChip(this, 'milk')">Миндальное (+400 ₸)</button>
+            <button class="chip" onclick="selectChip(this, 'milk')">Соевое (+300 ₸)</button>
+          </div>
+          <button class="btn-adv" onclick="nextStep(6)">Дальше →</button>
+        </div>
+
+        <div class="step" id="step-6">
+          <div class="step-header"><span class="step-num">6</span><h3>Добавить сироп?</h3></div>
+          <div class="adv-chips">
+            <button class="chip" onclick="selectChip(this, 'syrup')">Нет, спасибо</button>
+            <button class="chip" onclick="selectChip(this, 'syrup')">Ваниль (+200 ₸)</button>
+            <button class="chip" onclick="selectChip(this, 'syrup')">Карамель (+200 ₸)</button>
+            <button class="chip" onclick="selectChip(this, 'syrup')">Лесной орех (+250 ₸)</button>
+          </div>
+          <button class="btn-adv btn-submit" onclick="submitAdvisor()">✨ Подобрать!</button>
+        </div>
+
+        <div class="step" id="step-result">
+          <div class="result-card" id="result-card"></div>
+          <button class="btn-adv" onclick="resetAdvisor()">Пройти снова</button>
+        </div>
+
+      </div>
+
+      <div class="adv-progress">
+        <div class="adv-progress-bar" id="adv-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section order-section" id="order">
+  <div class="container">
+    <div class="section-tag">Оформить заказ</div>
+    <h2 class="section-title">Хочешь с собой? <em>Заказывай!</em></h2>
+
+    <div class="order-wrap">
+      <div class="order-form-card">
+        <div class="form-group">
+          <label>Твоё имя</label>
+          <input type="text" id="order-name" placeholder="Имя" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" id="order-phone" placeholder="+7 (___) ___-__-__" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Email (необязательно)</label>
+          <input type="email" id="order-email" placeholder="email@example.com" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Выбери позицию</label>
+          <select id="order-product" class="form-input"></select>
+        </div>
+        <div class="form-group">
+          <label>Количество</label>
+          <input type="number" id="order-qty" value="1" min="1" max="20" class="form-input qty-input">
+        </div>
+        <div class="form-group">
+          <label>Пожелания</label>
+          <textarea id="order-note" placeholder="Особые пожелания, без сахара, доставка…" class="form-input form-textarea"></textarea>
+        </div>
+        <button class="btn-primary btn-order" onclick="submitOrder()">Оформить заказ ☕</button>
+        <div id="order-status" class="order-status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-logo">☕ Le Petit Café</div>
+    <p>Алматы · Каждый день 8:00 – 22:00</p>
+    <p class="footer-copy">© 2025 Le Petit Café. Сделано с любовью ☕</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
